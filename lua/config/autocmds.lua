@@ -19,13 +19,6 @@ vim.defer_fn(function()
   end
 end, 100)
 
-vim.api.nvim_create_autocmd("User", {
-  pattern = "GitConflictDetected",
-  callback = function()
-    vim.notify("Conflict detected in " .. vim.fn.expand("<afile>"))
-  end,
-})
-
 vim.api.nvim_create_autocmd("FileType", {
   group = vim.api.nvim_create_augroup("FixBicepCommentString", { clear = true }),
   callback = function(ev)
